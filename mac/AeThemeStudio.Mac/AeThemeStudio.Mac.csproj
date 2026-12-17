@@ -7,7 +7,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>AeThemeStudio</AssemblyName>
     <RootNamespace>AeThemeStudio.Mac</RootNamespace>
-    <Version>0.3.0</Version>
+    <Version>0.3.1</Version>
     <!-- The shared code names Windows-only calls it never makes on a Mac. -->
     <NoWarn>$(NoWarn);CA1416</NoWarn>
   </PropertyGroup>
