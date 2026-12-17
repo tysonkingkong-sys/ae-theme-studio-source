@@ -1,0 +1,19 @@
+# Builds the add-on After Effects loads on a Mac, for both chips, with the same command "Apply theme.command" uses.
+# With the result ("AeInterfaceTint.dylib" from the run) placed in "mac/AE Theme for Mac", the Mac app carries it
+# ready-made, so a Mac without Apple's developer tools can use the app too.
+name: Mac add-on
+on:
+  workflow_dispatch:
+  push:
+    paths: ['mac/AE Theme for Mac/AeInterfaceTint.cpp']
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: clang++ -arch arm64 -arch x86_64 -std=c++17 -mmacosx-version-min=11.0 -dynamiclib -O2 -o AeInterfaceTint.dylib "mac/AE Theme for Mac/AeInterfaceTint.cpp"
+      - run: file AeInterfaceTint.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AeInterfaceTint
+          path: AeInterfaceTint.dylib

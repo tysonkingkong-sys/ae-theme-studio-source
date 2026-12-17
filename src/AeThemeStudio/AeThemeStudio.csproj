@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>AeThemeStudio</AssemblyName>
+    <RootNamespace>AeThemeStudio</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>4.4.0</Version>
+    <!-- Compiled ahead of time when published: about 0.15 s off every start for 1 MB more. -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <!-- WPF app: per-monitor DPI comes from app.manifest; the WinForms-only advice doesn't apply. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AeThemeStudio.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The presets' art (rendered by art/paper-moon.jsx), carried inside the exe so the app is one file that
+         can't lose its pictures; Presets.ArtDir unpacks it to %APPDATA%\AeThemeStudio\presets\<preset>\. -->
+    <EmbeddedResource Include="..\..\art\presets\**\*.jpg;..\..\art\presets\**\*.png;..\..\art\presets\**\theme.json;..\..\art\presets\**\*.wav;..\..\art\presets\**\*.mp4;..\..\art\presets\**\*.gif" Link="Presets\%(RecursiveDir)%(Filename)%(Extension)"
+                      LogicalName="Presets/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Built by native/build.ps1. Injected into After Effects for the interface color. -->
+    <EmbeddedResource Include="Native\AeInterfaceTint.dll" LogicalName="AeThemeStudio.Native.AeInterfaceTint.dll" />
+    <!-- What "Export for Mac" zips up with the theme's colors. -->
+    <EmbeddedResource Include="..\..\mac\AE Theme for Mac\AeInterfaceTint.cpp;..\..\mac\AE Theme for Mac\*.command" Link="Mac\%(Filename)%(Extension)"
+                      LogicalName="Mac/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+dist/
+mac/dist/
+installer/stage/
+native/build/
+
+# Not part of the public source
+website-kit/
+ui-revamp/
+_livetest/
+mac/*.zip
+community.json

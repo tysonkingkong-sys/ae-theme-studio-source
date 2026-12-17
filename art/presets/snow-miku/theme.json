@@ -1,0 +1,200 @@
+{
+  "name": "Snow Miku · Paper Moon",
+  "author": "AE Theme Studio",
+  "labels": [
+    {
+      "name": "Ribbon",
+      "color": "#F07F9A"
+    },
+    {
+      "name": "Moon",
+      "color": "#F3D08A"
+    },
+    {
+      "name": "Hair",
+      "color": "#8CC8F0"
+    },
+    {
+      "name": "Lilac",
+      "color": "#B7A8EE"
+    },
+    {
+      "name": "Periwinkle",
+      "color": "#7C86D9"
+    },
+    {
+      "name": "Pompom",
+      "color": "#E4E8FF"
+    },
+    {
+      "name": "Pine",
+      "color": "#5FAE9A"
+    },
+    {
+      "name": "Broom",
+      "color": "#B5835A"
+    },
+    {
+      "name": "Bow Red",
+      "color": "#D9505F"
+    },
+    {
+      "name": "Star",
+      "color": "#FFE7A3"
+    },
+    {
+      "name": "Ice",
+      "color": "#5FA8D9"
+    },
+    {
+      "name": "Aurora",
+      "color": "#84DEC4"
+    },
+    {
+      "name": "Plum",
+      "color": "#8E6CC9"
+    },
+    {
+      "name": "Dusk",
+      "color": "#4A4FA0"
+    },
+    {
+      "name": "Blush",
+      "color": "#F7B6C8"
+    },
+    {
+      "name": "Ink",
+      "color": "#2B2F6B"
+    }
+  ],
+  "expression": {
+    "background": "#1A1E42",
+    "text": "#EDEFFF",
+    "comment": "#7F86B8",
+    "keyword": "#F07F9A",
+    "string": "#F3D08A",
+    "number": "#B7A8EE",
+    "identifier": "#8CC8F0",
+    "operator": "#84DEC4",
+    "braceLight": "#FFE7A3",
+    "braceBad": "#F05653",
+    "lineNumbers": "#7F86B8",
+    "indentGuide": "#252A57",
+    "selection": "#343A72"
+  },
+  "interface": {
+    "color": "#B7A8EE",
+    "strength": 1,
+    "palette": {
+      "background": "#12152F",
+      "panel": "#1A1E42",
+      "surface": "#252A57",
+      "textDim": "#A3A8D4",
+      "text": "#EDEFFF",
+      "accent": "#B7A8EE"
+    },
+    "elements": {
+      "app-bg": "#12152F",
+      "panel": "#1A1E42",
+      "field": "#151935",
+      "divider": "#343A72",
+      "scroll-thumb": "#545BA0",
+      "text": "#EDEFFF",
+      "tab-text": "#C9CCF0",
+      "switch-icons": "#B4B8E0",
+      "keyframes": "#F3D08A",
+      "layer-rows": "#222752",
+      "track-rows": "#252A57",
+      "property-rows": "#1F2349",
+      "grid-lines": "#20244A",
+      "work-area": "#3A3F86",
+      "navigator": "#343A72",
+      "playhead": "#F07F9A",
+      "values": "#C7BCF7",
+      "selection": "#4A4FA0"
+    },
+    "vibrance": 0,
+    "textColor": 0.6
+  },
+  "viewer": {
+    "grid": "#6F76B0",
+    "guide": "#F07F9A",
+    "background": -1
+  },
+  "backgrounds": {
+    "layers": [
+      {
+        "path": "wall.jpg",
+        "target": "window",
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 0.5,
+        "blur": 2,
+        "dim": 0.3,
+        "hidden": false,
+        "locked": false
+      },
+      {
+        "path": "viewer.jpg",
+        "target": "viewer",
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 0.85,
+        "blur": 0,
+        "dim": 0,
+        "hidden": false,
+        "locked": false
+      },
+      {
+        "path": "miku.png",
+        "target": "viewer",
+        "x": 0.885,
+        "y": 0.55,
+        "scale": 0.42,
+        "rotation": 0,
+        "opacity": 1,
+        "blur": 0,
+        "dim": 0,
+        "hidden": false,
+        "locked": false
+      },
+      {
+        "path": "timeline.jpg",
+        "target": "panel",
+        "panel": "Timeline",
+        "x": 0.5,
+        "y": 0.5,
+        "scale": 1,
+        "rotation": 0,
+        "opacity": 0.95,
+        "blur": 0,
+        "dim": 0,
+        "hidden": false,
+        "locked": false,
+        "role": "panel-background"
+      }
+    ],
+    "viewerOpacity": 0.6,
+    "panelOpacity": 0.25
+  },
+  "splash": {
+    "image": "splash.png",
+    "shadeLeft": false
+  },
+  "sounds": {
+    "renderDone": "builtin:music-box",
+    "renderFailed": "builtin:wind-down",
+    "other": {
+      "snapshot": "builtin:paper-snip",
+      "roto-fg": "builtin:powder",
+      "roto-bg": "builtin:powder-soft",
+      "refine-fg": "builtin:frost",
+      "refine-bg": "builtin:frost-low"
+    }
+  },
+  "formatVersion": 4
+}

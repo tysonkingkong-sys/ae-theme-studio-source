@@ -1,0 +1,142 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:AeThemeStudio.Mac"
+        x:Class="AeThemeStudio.Mac.MainWindow"
+        Title="AE Theme Studio" Width="1400" Height="900" MinWidth="980" MinHeight="620"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- What just happened, in one line. -->
+        <Border DockPanel.Dock="Bottom" Padding="20,10" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
+            <TextBlock x:Name="Status" Classes="caption" TextWrapping="Wrap" />
+        </Border>
+
+        <Panel>
+            <!-- Library: every theme as a card. -->
+            <ScrollViewer x:Name="LibraryView">
+                <StackPanel Margin="40,36,40,24">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom" Spacing="8">
+                            <Button Classes="ghost" Content="Turn off in After Effects" Click="TurnOff_Click"
+                                    ToolTip.Tip="Give After Effects its own colors back" />
+                            <Button Content="Import…" Click="Import_Click" ToolTip.Tip="Add a theme file or theme pack someone sent you" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Themes" FontSize="26" FontWeight="SemiBold" />
+                            <TextBlock Classes="caption" Margin="0,6,0,0" Text="Pick a look for After Effects. Nothing changes until you apply it." />
+                        </StackPanel>
+                    </DockPanel>
+                    <WrapPanel x:Name="Cards" Margin="-8,28,-8,0" />
+
+                    <DockPanel Margin="0,20,0,0">
+                        <Button x:Name="CommunityRefresh" DockPanel.Dock="Right" Classes="ghost" Content="Refresh" VerticalAlignment="Bottom" Click="CommunityRefresh_Click" />
+                        <StackPanel>
+                            <TextBlock Text="Community" FontSize="20" FontWeight="SemiBold" />
+                            <TextBlock Classes="caption" Margin="0,6,0,0" Text="Themes other people published. Click one to add it to yours." />
+                        </StackPanel>
+                    </DockPanel>
+                    <TextBlock x:Name="CommunityNote" Classes="caption" Margin="0,16,0,0" TextWrapping="Wrap" />
+                    <WrapPanel x:Name="CommunityCards" Margin="-8,20,-8,0" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Studio: one theme, After Effects wearing it on the left, its colors on the right. -->
+            <DockPanel x:Name="StudioView" IsVisible="False">
+                <DockPanel DockPanel.Dock="Top" Margin="12,12,16,12">
+                    <Button x:Name="BackButton" DockPanel.Dock="Left" Classes="ghost" Content="‹  Themes" Click="Back_Click" />
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                        <ToggleSwitch x:Name="Live" OnContent="Live in AE" OffContent="Live in AE" IsCheckedChanged="Live_Changed"
+                                      ToolTip.Tip="Shows your changes in After Effects while you edit. Nothing is kept until you press Apply." />
+                        <Button Classes="ghost" Content="Turn off" Click="TurnOff_Click" ToolTip.Tip="Give After Effects its own colors back" />
+                        <Button x:Name="SaveButton" Content="Save" Click="Save_Click" />
+                        <Button x:Name="ApplyButton" Classes="primary" Content="Apply to After Effects" Click="Apply_Click" />
+                    </StackPanel>
+                    <TextBox x:Name="NameBox" Classes="title" Margin="8,0,16,0" MaxLength="80" VerticalAlignment="Center"
+                             ToolTip.Tip="The theme's name" TextChanged="Name_Changed" />
+                </DockPanel>
+                <Grid ColumnDefinitions="*,440">
+                    <Border Margin="28,8,28,28" Padding="24" Background="{StaticResource Well}" CornerRadius="8">
+                        <local:ThemePreview x:Name="Preview" />
+                    </Border>
+                    <Border Grid.Column="1" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0">
+                        <ScrollViewer>
+                            <StackPanel Margin="20,16,20,24">
+                                <TextBlock Text="Interface colors" Classes="section" />
+                                <TextBlock Classes="caption" TextWrapping="Wrap" Margin="0,6,0,16"
+                                           Text="On a Mac a theme changes After Effects' interface colors. Its pictures, sounds and splash need the Windows app for now." />
+
+                                <DockPanel x:Name="ReadabilityRow" IsVisible="False" Margin="0,0,0,14">
+                                    <Button DockPanel.Dock="Right" Content="Fix" VerticalAlignment="Top" Margin="12,0,0,0" Click="FixReadability_Click"
+                                            ToolTip.Tip="Adjust those colors just enough to read well" />
+                                    <TextBlock x:Name="ReadabilityText" Classes="caption" Foreground="{StaticResource Warn}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                </DockPanel>
+
+                                <!-- The six colors everything else follows. -->
+                                <StackPanel x:Name="PaletteRows" />
+
+                                <Grid ColumnDefinitions="84,*,72" Margin="0,4,0,0">
+                                    <TextBlock Text="Strength" VerticalAlignment="Center" />
+                                    <Slider x:Name="Strength" Grid.Column="1" Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1" ValueChanged="Slider_Changed" />
+                                    <TextBlock x:Name="StrengthText" Grid.Column="2" Classes="caption" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                </Grid>
+
+                                <Expander x:Name="AllColors" Margin="0,12,0,0">
+                                    <Expander.Header>
+                                        <StackPanel Margin="0,6">
+                                            <TextBlock Text="All colors" FontWeight="SemiBold" />
+                                            <TextBlock x:Name="AllColorsCaption" Classes="caption" />
+                                        </StackPanel>
+                                    </Expander.Header>
+                                    <StackPanel x:Name="ElementRows" />
+                                </Expander>
+
+                                <Expander x:Name="FineTune" Margin="0,6,0,0">
+                                    <Expander.Header>
+                                        <StackPanel Margin="0,6">
+                                            <TextBlock Text="Fine-tune" FontWeight="SemiBold" />
+                                            <TextBlock Classes="caption" Text="Richer colors, and tinted text" />
+                                        </StackPanel>
+                                    </Expander.Header>
+                                    <StackPanel>
+                                        <Grid ColumnDefinitions="84,*,72"
+                                              ToolTip.Tip="Pushes the theme's colors toward rich, saturated versions and lifts dark panels into real color.">
+                                            <TextBlock Text="Vibrance" VerticalAlignment="Center" />
+                                            <Slider x:Name="Vibrance" Grid.Column="1" Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1" ValueChanged="Slider_Changed" />
+                                            <TextBlock x:Name="VibranceText" Grid.Column="2" Classes="caption" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                        </Grid>
+                                        <Grid ColumnDefinitions="84,*,72"
+                                              ToolTip.Tip="Gives After Effects' text, tab labels and icons the color below. Brightness is kept, so text stays readable.">
+                                            <TextBlock Text="Text color" VerticalAlignment="Center" />
+                                            <Slider x:Name="TextColor" Grid.Column="1" Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1" ValueChanged="Slider_Changed" />
+                                            <TextBlock x:Name="TextColorText" Grid.Column="2" Classes="caption" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                        </Grid>
+                                        <StackPanel x:Name="TextHueRow" Margin="0,8,0,0" />
+                                        <TextBlock Classes="caption" TextWrapping="Wrap" Margin="0,2,0,0" Text="The color text takes. Pick one that stands out from the panels." />
+                                    </StackPanel>
+                                </Expander>
+
+                                <Border Height="1" Background="{StaticResource Line}" Margin="0,20" />
+                                <TextBlock Text="Share or remove" Classes="section" />
+                                <TextBlock Classes="caption" TextWrapping="Wrap" Margin="0,6,0,12"
+                                           Text="Publish puts this theme in everyone's Community section. Export saves it as a file to send to someone, on a Mac or on Windows." />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button x:Name="PublishButton" Content="Publish…" Click="Publish_Click" />
+                                    <Button Content="Export…" Click="Export_Click" />
+                                    <Button x:Name="DeleteButton" Classes="ghost danger" Content="Delete">
+                                        <Button.Flyout>
+                                            <Flyout>
+                                                <StackPanel Spacing="10" MaxWidth="240">
+                                                    <TextBlock TextWrapping="Wrap" Text="Delete this theme from your themes? This can't be undone." />
+                                                    <Button Classes="danger" Content="Delete it" Click="Delete_Click" />
+                                                </StackPanel>
+                                            </Flyout>
+                                        </Button.Flyout>
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </DockPanel>
+        </Panel>
+    </DockPanel>
+</Window>

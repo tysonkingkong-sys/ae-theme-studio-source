@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>AeThemeStudio</AssemblyName>
+    <RootNamespace>AeThemeStudio.Mac</RootNamespace>
+    <Version>0.3.0</Version>
+    <!-- The shared code names Windows-only calls it never makes on a Mac. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The Windows app's own logic, one copy: theme files, packs, the color maths. Left out: the files that
+         handle pictures the Windows way. -->
+    <Compile Include="..\..\src\AeThemeStudio\Core\*.cs" Link="Core\%(Filename)%(Extension)"
+             Exclude="..\..\src\AeThemeStudio\Core\Thumbnails.cs;..\..\src\AeThemeStudio\Core\MediaFiles.cs;..\..\src\AeThemeStudio\Core\ThemePacks.cs;..\..\src\AeThemeStudio\Core\ThemeArt.cs;..\..\src\AeThemeStudio\Core\SplashRenderer.cs;..\..\src\AeThemeStudio\Core\PackImages.cs;..\..\src\AeThemeStudio\Core\PanelFills.cs" />
+    <!-- The built-in theme (its card's picture is the splash) and the files Apply runs on the Mac, carried inside the app as on Windows. -->
+    <EmbeddedResource Include="..\..\art\presets\**\splash.png;..\..\art\presets\**\theme.json" Link="Presets\%(RecursiveDir)%(Filename)%(Extension)"
+                      LogicalName="Presets/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Where the Community section's themes live, beside the program as on Windows. -->
+    <None Include="..\..\dist\community.json" Link="community.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="..\AE Theme for Mac\AeInterfaceTint.cpp;..\AE Theme for Mac\*.command;..\AE Theme for Mac\AeInterfaceTint*.dylib" Link="Mac\%(Filename)%(Extension)"
+                      LogicalName="Mac/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

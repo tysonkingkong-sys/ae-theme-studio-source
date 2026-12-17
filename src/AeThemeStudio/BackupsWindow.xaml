@@ -1,0 +1,36 @@
+<Window x:Class="AeThemeStudio.BackupsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Backups and restore" Width="580" Height="560" WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip"
+        ShowInTaskbar="False" Background="{StaticResource Bg}" Foreground="{StaticResource Text}"
+        FontFamily="{StaticResource UiFont}" FontSize="{StaticResource TextBody}" UseLayoutRounding="True">
+    <DockPanel Margin="22">
+        <!-- One way back, right at the top: everything the app put into After Effects, taken out together. -->
+        <Border DockPanel.Dock="Top" Margin="0,0,0,18" Background="{StaticResource Panel}" BorderBrush="{DynamicResource Accent}" BorderThickness="1" CornerRadius="{StaticResource RadiusMedium}" Padding="16,14">
+            <DockPanel>
+                <Button x:Name="EverythingButton" DockPanel.Dock="Right" Content="Restore everything…" Style="{StaticResource PrimaryButton}" Margin="16,0,0,0" VerticalAlignment="Center" Click="Everything_Click" />
+                <StackPanel>
+                    <TextBlock Text="Back to stock After Effects" FontWeight="SemiBold" FontSize="{StaticResource TextHeading}" />
+                    <TextBlock Style="{StaticResource Caption}" Margin="0,4,0,0" TextWrapping="Wrap"
+                               Text="Takes out everything this app put in: interface colors, background images, startup loader, sounds, loading splash, wallpaper overlay, and your original labels and colors." />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <TextBlock x:Name="Heading" Text="Preferences backups" Style="{StaticResource SectionTitle}" FontSize="{StaticResource TextBody}" />
+            <TextBlock Style="{StaticResource Caption}" Margin="0,4,0,0"
+                       Text="A copy of AE's preference files is saved before every apply (last 30 kept). Restoring one below only restores labels, brightness, expression and viewer colors — use Restore everything above to remove the full theme." />
+        </StackPanel>
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+            <Button DockPanel.Dock="Left" Content="Open folder" Style="{StaticResource GhostButton}" Click="OpenFolder_Click" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Close" Margin="0,0,8,0" IsCancel="True" />
+                <Button x:Name="RestoreButton" Content="Restore preferences" Click="Restore_Click" IsEnabled="False" />
+            </StackPanel>
+        </DockPanel>
+        <Border Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="{StaticResource RadiusMedium}" Padding="0,6">
+            <ListBox x:Name="List" ItemContainerStyle="{StaticResource ThemeRow}" DisplayMemberPath="Label"
+                     SelectionChanged="List_SelectionChanged" />
+        </Border>
+    </DockPanel>
+</Window>

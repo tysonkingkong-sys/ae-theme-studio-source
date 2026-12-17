@@ -1,0 +1,155 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AeThemeStudio.Mac.App"
+             Name="AE Theme Studio"
+             RequestedThemeVariant="Dark">
+    <!-- The Windows app's all-black look (src/AeThemeStudio/Themes/Styles.xaml), same names and values. -->
+    <Application.Resources>
+        <SolidColorBrush x:Key="Bg" Color="#000000" />
+        <SolidColorBrush x:Key="Panel" Color="#0A0A0A" />
+        <SolidColorBrush x:Key="Raised" Color="#161616" />
+        <SolidColorBrush x:Key="Hover" Color="#222222" />
+        <SolidColorBrush x:Key="Line" Color="#242424" />
+        <SolidColorBrush x:Key="Text" Color="#EDEDED" />
+        <SolidColorBrush x:Key="Muted" Color="#A1A1A1" />
+        <SolidColorBrush x:Key="Faint" Color="#6B6B6B" />
+        <SolidColorBrush x:Key="FieldLine" Color="#383838" />
+        <SolidColorBrush x:Key="Field" Color="#0E0E0E" />
+        <SolidColorBrush x:Key="Well" Color="#050505" />
+        <SolidColorBrush x:Key="Good" Color="#62D6A0" />
+        <SolidColorBrush x:Key="Danger" Color="#FF8585" />
+        <SolidColorBrush x:Key="Warn" Color="#EDB95A" />
+        <SolidColorBrush x:Key="SwatchEdge" Color="#33FFFFFF" />
+        <FontFamily x:Key="Mono">Menlo, Cascadia Mono, Consolas</FontFamily>
+
+        <!-- The stock controls' own colors, moved onto the palette above. -->
+        <Color x:Key="SystemAccentColor">#EDEDED</Color>
+        <Color x:Key="SystemAccentColorLight1">#FFFFFF</Color>
+        <Color x:Key="SystemAccentColorLight2">#FFFFFF</Color>
+        <Color x:Key="SystemAccentColorLight3">#FFFFFF</Color>
+        <Color x:Key="SystemAccentColorDark1">#EDEDED</Color>
+        <Color x:Key="SystemAccentColorDark2">#C8C8C8</Color>
+        <Color x:Key="SystemAccentColorDark3">#A1A1A1</Color>
+        <SolidColorBrush x:Key="TextControlBackground" Color="#0E0E0E" />
+        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#0E0E0E" />
+        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#0E0E0E" />
+        <SolidColorBrush x:Key="TextControlBorderBrush" Color="#383838" />
+        <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#6B6B6B" />
+        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#EDEDED" />
+        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#222222" />
+        <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#161616" />
+        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#383838" />
+        <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#383838" />
+        <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#EDEDED" />
+        <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#EDEDED" />
+        <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="Transparent" />
+        <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="#14FFFFFF" />
+        <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="#14FFFFFF" />
+        <SolidColorBrush x:Key="ExpanderHeaderBorderBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="ExpanderHeaderBorderBrushPointerOver" Color="Transparent" />
+        <SolidColorBrush x:Key="ExpanderHeaderBorderBrushPressed" Color="Transparent" />
+        <SolidColorBrush x:Key="ExpanderContentBackground" Color="Transparent" />
+        <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="FlyoutPresenterBackground" Color="#161616" />
+        <SolidColorBrush x:Key="FlyoutBorderThemeBrush" Color="#242424" />
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <Style Selector="Window">
+            <Setter Property="Background" Value="{StaticResource Bg}" />
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style Selector="TextBlock.caption">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{StaticResource Muted}" />
+        </Style>
+        <Style Selector="TextBlock.section">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.eyebrow">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{StaticResource Muted}" />
+            <Setter Property="Margin" Value="0,10,0,8" />
+        </Style>
+
+        <Style Selector="Button">
+            <Setter Property="Background" Value="{StaticResource Raised}" />
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="{StaticResource Text}" />
+            <Setter Property="Foreground" Value="#0A0A0A" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#FFFFFF" />
+            <Setter Property="Foreground" Value="#0A0A0A" />
+        </Style>
+        <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#C8C8C8" />
+            <Setter Property="Foreground" Value="#0A0A0A" />
+        </Style>
+        <Style Selector="Button.ghost">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource Muted}" />
+        </Style>
+        <Style Selector="Button.danger">
+            <Setter Property="Foreground" Value="{StaticResource Danger}" />
+        </Style>
+        <!-- A color to click: the swatch beside every color's name. -->
+        <Style Selector="Button.swatch">
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BorderBrush" Value="{StaticResource SwatchEdge}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <!-- A theme's card in the library. -->
+        <Style Selector="Button.card">
+            <Setter Property="Background" Value="{StaticResource Panel}" />
+            <Setter Property="Padding" Value="9" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Margin" Value="8,0,8,16" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.card:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource Raised}" />
+        </Style>
+
+        <Style Selector="TextBox">
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="Padding" Value="8,5" />
+        </Style>
+        <Style Selector="TextBox.hex">
+            <Setter Property="Width" Value="86" />
+            <Setter Property="FontFamily" Value="{StaticResource Mono}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="MaxLength" Value="7" />
+        </Style>
+        <!-- The theme's name, typed straight into the title. -->
+        <Style Selector="TextBox.title">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Expander">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="0,6,0,0" />
+        </Style>
+    </Application.Styles>
+</Application>
